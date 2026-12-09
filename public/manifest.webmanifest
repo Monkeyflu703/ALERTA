@@ -1,0 +1,13 @@
+{
+  "name": "ALERTA — Disaster Warning Interpreter",
+  "short_name": "ALERTA",
+  "description": "Understand disaster warnings and prepare for emergencies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#172a47",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
