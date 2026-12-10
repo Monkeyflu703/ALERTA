@@ -17,7 +17,133 @@ const guideDetails = {
   'Before a storm': { symbol: '♨', color: 'orange', source: 'PAGASA · NDRRMC', steps: [['Secure your home','Close windows and secure loose outdoor items.'],['Prepare an emergency kit','Pack water, food, medicine, flashlight, radio, batteries, and a power bank.'],['Make a family plan','Agree on evacuation routes, a meeting place, and contacts.'],['Charge essential devices','Charge phones and medical or lighting devices before conditions worsen.']] },
   'During an evacuation': { symbol: '⌂', color: 'blue', source: 'NDRRMC · Red Cross', steps: [['Follow official directions','Evacuate when authorities issue a mandatory or immediate order.'],['Use a safe route','Avoid flooded roads, landslide areas, bridges, and damaged structures.'],['Bring essentials','Take identification, medicine, cash, food, water, clothing, and a charged phone.'],['Check in with family','Notify a designated contact and use your prepared meeting point.']] },
   'First aid essentials': { symbol: '❤', color: 'green', source: 'Philippine Red Cross', steps: [['Check the scene','Make sure the area is safe before approaching an injured person.'],['Call for medical help','Contact emergency services for severe bleeding or breathing difficulty.'],['Control severe bleeding','Apply firm pressure with clean cloth or gauze until help arrives.'],['Protect the injured person','Only move someone if they are in immediate danger.']] },
-  'Emergency contacts': { symbol: '☎', color: 'purple', source: 'NDRRMC · Red Cross · Local LGU', steps: [['Save emergency numbers','Store police, fire, medical, disaster-office, and local hotline numbers.'],['Save family contacts','Include relatives in different locations and an out-of-area contact.'],['Record shelter details','Write down the nearest evacuation center and local emergency office.'],['Keep a printed copy','Store an offline list in your emergency kit.']] }
+  'Emergency contacts': { symbol: '☎', color: 'purple', source: 'NDRRMC · Red Cross · Local LGU', steps: [['Save emergency numbers','Store police, fire, medical, disaster-office, and local hotline numbers.'],['Save family contacts','Include relatives in different locations and an out-of-area contact.'],['Record shelter details','Write down the nearest evacuation center and local emergency office.'],['Keep a printed copy','Store an offline list in your emergency kit.']] },
+  'Typhoon': { symbol: '≋', color: 'blue', source: 'PAGASA · NDRRMC', steps: [['Monitor official updates','Follow PAGASA warnings and local disaster-office instructions.'],['Secure your home','Close and secure windows, doors, and loose outdoor items.'],['Prepare an emergency kit','Pack water, food, medicine, flashlights, batteries, and a radio.'],['Evacuate when ordered','Move to a designated shelter and avoid flooded roads.']] },
+  'Flood': { symbol: '≈', color: 'blue', source: 'PAGASA · NDRRMC', steps: [['Move to higher ground','Leave flood-prone areas before roads become impassable.'],['Avoid floodwater','Do not walk or drive through moving or contaminated water.'],['Protect essentials','Move documents, medicines, and valuables above the flood level.'],['Wait for clearance','Do not return until authorities confirm the area is safe.']] },
+  'Earthquake': { symbol: '⌁', color: 'orange', source: 'PHIVOLCS · NDRRMC', steps: [['Drop, cover, and hold','Stay away from windows and heavy objects that may fall.'],['Stay put during shaking','Do not run outside while strong shaking is underway.'],['Expect aftershocks','Move carefully and avoid damaged buildings or landslide zones.'],['Check for hazards','Use stairs, not elevators, and watch for fire or gas leaks.']] },
+  'Volcano': { symbol: '♨', color: 'orange', source: 'PHIVOLCS · NDRRMC', steps: [['Follow alert levels','Obey evacuation and exclusion-zone orders from authorities.'],['Protect against ash','Stay indoors and use well-fitted masks or cloth over your nose and mouth.'],['Seal indoor spaces','Close windows and doors when ash begins to enter.'],['Avoid ash-filled routes','Stay away from slopes and waterways affected by volcanic mudflows.']] },
+  'Landslide': { symbol: '⌄', color: 'green', source: 'MGB · NDRRMC', steps: [['Watch for warning signs','Look for cracks, leaning posts, or sudden changes in water flow.'],['Move away immediately','Leave the slope or landslide path and go to stable ground.'],['Avoid streams and valleys','Do not cross areas below unstable slopes during heavy rain.'],['Report danger areas','Notify local disaster officials and warn neighboring residents.']] },
+  'Tsunami': { symbol: '◒', color: 'purple', source: 'PHIVOLCS · NDRRMC', steps: [['Move inland or uphill','Leave the beach and low coastal areas immediately after a strong quake or warning.'],['Go on foot','Use the fastest safe route and avoid roads near the coast.'],['Stay in safe areas','Remain inland until authorities issue an official all-clear.'],['Do not watch the coast','A tsunami may include repeated and more powerful waves.']] },
+  'Extreme heat': { symbol: '☀', color: 'orange', source: 'DOH · PAGASA', steps: [['Stay hydrated','Drink water regularly and avoid alcohol or sugary drinks.'],['Limit outdoor activity','Rest in shade or air-conditioned areas during the hottest hours.'],['Wear suitable clothing','Use lightweight, loose, and light-colored clothing.'],['Recognize heat illness','Move to cool areas and seek help for confusion, fainting, or vomiting.']] }
+}
+
+const translations = {
+  English: {
+    home: 'Home', guides: 'Guides', warnings: 'Warnings', saved: 'Saved', settings: 'Settings',
+    notifications: 'Notifications', install: 'Install app', menu: 'Menu',
+    welcomeLabel: 'WELCOME TO ALERTA', welcomeTitle1: 'Understand warnings.', welcomeTitle2: 'Prepare with confidence.',
+    welcomeCopy: 'ALERTA helps you simplify submitted disaster announcements, review important details, and access preparedness guidance.',
+    welcomeUnderstand: 'Understand warnings', welcomeUnderstandCopy: 'Review key details in clear language',
+    welcomeTranslate: 'Translate announcements', welcomeTranslateCopy: 'Choose a preferred supported language',
+    welcomePrepare: 'Prepare safely', welcomePrepareCopy: 'Use practical, sourced preparedness guides',
+    welcomeLimit: 'ALERTA does not issue live alerts or replace disaster authorities. Always verify an announcement with recognized local and government sources.',
+    continue: 'Continue to ALERTA',
+    interpretWarning: 'Interpret a warning', exploreGuides: 'Explore guides', backHome: 'Back to home',
+    submitWarning: 'Submit an official warning', submitCopy: 'Add the announcement you want ALERTA to simplify and explain.',
+    pasteText: 'Paste text', uploadImage: 'Upload image', translateTo: 'Translate to',
+    issuingSource: 'Issuing authority or source', publicationDate: 'Publication date',
+    interpreting: 'Understanding your warning', interpretingCopy: 'ALERTA is simplifying the message and organizing the key details.',
+    interpreted: 'INTERPRETED WARNING', aiInterpretation: 'AI-generated interpretation · verify with the issuing authority',
+    hazardType: 'HAZARD TYPE', affectedAreas: 'AFFECTED AREAS', validUntil: 'VALID UNTIL',
+    whatMeans: 'What this means', instructions: 'Important instructions', preparedness: 'PREPAREDNESS',
+    stayReady: 'Stay ready', viewAll: 'View all', importantTerms: 'Important terms',
+    originalAnnouncement: 'View original submitted announcement', saveWarning: 'Save warning',
+    savedWarnings: 'Saved warnings', settingsTitle: 'Settings', preferredLanguage: 'Preferred language',
+    preferredCopy: 'Used for future interpretation selections', privacy: 'Privacy',
+    privacyCopy: 'Local storage and submitted information', about: 'About ALERTA',
+    aboutCopy: 'Purpose, limitations, and sources', clearData: 'Clear local data',
+    clearDataCopy: 'Delete saved warnings and preferences', guidesTitle: 'Be ready before disaster strikes',
+    guidesCopy: 'Simple, verified actions for your safety.', openGuide: 'Open guide',
+    noSaved: 'No saved warnings', noSavedCopy: 'Interpret a warning, then select “Save warning” to keep it on this device.',
+    savedTitle: 'Saved warnings', savedCopy: 'Previously submitted warnings are shown as historical records.'
+  },
+  Filipino: {
+    home: 'Tahanan', guides: 'Gabay', warnings: 'Mga Babala', saved: 'Naka-save', settings: 'Mga Setting',
+    notifications: 'Mga Abiso', install: 'I-install ang app', menu: 'Menu',
+    welcomeLabel: 'MALIGAYANG PAGDATING SA ALERTA', welcomeTitle1: 'Unawain ang mga babala.', welcomeTitle2: 'Maghanda nang may kumpiyansa.',
+    welcomeCopy: 'Tinutulungan ka ng ALERTA na pasimplehin ang mga anunsyo tungkol sa sakuna, suriin ang mahalagang detalye, at makita ang mga gabay sa paghahanda.',
+    welcomeUnderstand: 'Unawain ang mga babala', welcomeUnderstandCopy: 'Suriin ang mahalagang detalye sa malinaw na wika',
+    welcomeTranslate: 'Isalin ang mga anunsyo', welcomeTranslateCopy: 'Piliin ang gustong suportadong wika',
+    welcomePrepare: 'Maghanda nang ligtas', welcomePrepareCopy: 'Gumamit ng praktikal at pinagkunang gabay',
+    welcomeLimit: 'Hindi naglalabas ng live na babala ang ALERTA at hindi pumapalit sa mga awtoridad sa sakuna. Palaging tiyakin ang anunsyo sa mga kinikilalang lokal at pambansang pinagmulan.',
+    continue: 'Magpatuloy sa ALERTA',
+    interpretWarning: 'I-interpret ang babala', exploreGuides: 'Tingnan ang mga gabay', backHome: 'Bumalik sa tahanan',
+    submitWarning: 'Magsumite ng opisyal na babala', submitCopy: 'Idagdag ang anunsyo na nais pasimplehin at ipaliwanag ng ALERTA.',
+    pasteText: 'I-paste ang teksto', uploadImage: 'Mag-upload ng larawan', translateTo: 'Isalin sa',
+    issuingSource: 'Nagpalabas na awtoridad o pinagmulan', publicationDate: 'Petsa ng paglathala',
+    interpreting: 'Pag-unawa sa iyong babala', interpretingCopy: 'Pinapasimple at inaayos ng ALERTA ang mensahe at mahalagang detalye.',
+    interpreted: 'NA-INTERPRET NA BABALA', aiInterpretation: 'Interpretasyong ginawa ng AI · tiyakin sa nagpalabas na awtoridad',
+    hazardType: 'URI NG PANGANIB', affectedAreas: 'APEKTADONG MGA LUGAR', validUntil: 'WASTO HANGGANG',
+    whatMeans: 'Ang kahulugan nito', instructions: 'Mahahalagang tagubilin', preparedness: 'PAGHAHANDA',
+    stayReady: 'Manatiling handa', viewAll: 'Tingnan lahat', importantTerms: 'Mahahalagang termino',
+    originalAnnouncement: 'Tingnan ang orihinal na isinumiteng anunsyo', saveWarning: 'I-save ang babala',
+    savedWarnings: 'Naka-save na babala', settingsTitle: 'Mga Setting', preferredLanguage: 'Ginustong wika',
+    preferredCopy: 'Ginagamit sa susunod na interpretasyon', privacy: 'Pribasiya',
+    privacyCopy: 'Lokal na storage at isinumiteng impormasyon', about: 'Tungkol sa ALERTA',
+    aboutCopy: 'Layunin, limitasyon, at mga pinagmulan', clearData: 'Burahin ang lokal na datos',
+    clearDataCopy: 'Burahin ang naka-save na babala at kagustuhan', guidesTitle: 'Maghanda bago dumating ang sakuna',
+    guidesCopy: 'Simple at napatunayang hakbang para sa iyong kaligtasan.', openGuide: 'Buksan ang gabay',
+    noSaved: 'Walang naka-save na babala', noSavedCopy: 'I-interpret ang isang babala, pagkatapos piliin ang “I-save ang babala” upang itago ito sa device.',
+    savedTitle: 'Naka-save na babala', savedCopy: 'Ipinapakita bilang makasaysayang tala ang mga naunang isinumiteng babala.'
+  },
+  Cebuano: {
+    home: 'Balay', guides: 'Mga Giya', warnings: 'Mga Pasidaan', saved: 'Naluwas', settings: 'Mga Setting',
+    notifications: 'Mga Abiso', install: 'I-install ang app', menu: 'Menu',
+    welcomeLabel: 'DAYON SA ALERTA', welcomeTitle1: 'Sabta ang mga pasidaan.', welcomeTitle2: 'Pag-andam nga adunay kumpiyansa.',
+    welcomeCopy: 'Gitabangan ka sa ALERTA sa pagpasimple sa mga anunsyo sa kalamidad, pagsusi sa importanteng detalye, ug pagtan-aw sa mga giya sa pagpangandam.',
+    welcomeUnderstand: 'Sabta ang mga pasidaan', welcomeUnderstandCopy: 'Susiha ang importanteng detalye sa klarong pinulongan',
+    welcomeTranslate: 'Hubad sa mga anunsyo', welcomeTranslateCopy: 'Pilia ang gusto nga suportadong pinulongan',
+    welcomePrepare: 'Pag-andam nga luwas', welcomePrepareCopy: 'Gamita ang praktikal ug gisukdong mga giya',
+    welcomeLimit: 'Dili nagpagawas ang ALERTA og live nga pasidaan ni pulihan ang mga awtoridad sa kalamidad. Kanunay pamatud-i ang anunsyo sa iladong lokal ug gobyernong tinubdan.',
+    continue: 'Padayon sa ALERTA',
+    interpretWarning: 'Hubaron ang pasidaan', exploreGuides: 'Tan-awa ang mga giya', backHome: 'Balik sa balay',
+    submitWarning: 'Pagsumite og opisyal nga pasidaan', submitCopy: 'Idugang ang anunsyo nga gusto nimong pasimplehon ug ipatin-aw sa ALERTA.',
+    pasteText: 'I-paste ang teksto', uploadImage: 'Mag-upload og larawan', translateTo: 'Hubad ngadto sa',
+    issuingSource: 'Nagpagawas nga awtoridad o tinubdan', publicationDate: 'Petsa sa pagmantala',
+    interpreting: 'Pagsabot sa imong pasidaan', interpretingCopy: 'Gipasimple ug gi-organisar sa ALERTA ang mensahe ug importanteng detalye.',
+    interpreted: 'GIHUBAD NGA PASIDAAN', aiInterpretation: 'Interpretasyon sa AI · pamatud-i sa nagpagawas nga awtoridad',
+    hazardType: 'KLASE SA KATALAGMAN', affectedAreas: 'Apektadong Lugar', validUntil: 'Balido Hangtod',
+    whatMeans: 'Unsa ang kahulogan niini', instructions: 'Importante nga mga direksyon', preparedness: 'PAGPANGANDAM',
+    stayReady: 'Magpabiling andam', viewAll: 'Tan-awa tanan', importantTerms: 'Importanteng mga termino',
+    originalAnnouncement: 'Tan-awa ang orihinal nga gisumiter nga anunsyo', saveWarning: 'Luwasa ang pasidaan',
+    savedWarnings: 'Naluwas nga mga pasidaan', settingsTitle: 'Mga Setting', preferredLanguage: 'Gusto nga pinulongan',
+    preferredCopy: 'Gigamit sa sunod nga interpretasyon', privacy: 'Pribasiya',
+    privacyCopy: 'Lokal nga pagtipig ug gisumiter nga impormasyon', about: 'Bahin sa ALERTA',
+    aboutCopy: 'Katuyoan, limitasyon, ug mga tinubdan', clearData: 'Panas ang lokal nga datos',
+    clearDataCopy: 'Panas ang naluwas nga mga pasidaan ug gusto', guidesTitle: 'Pag-andam sa dili pa moabot ang kalamidad',
+    guidesCopy: 'Yano ug napamatud-ang mga aksyon para sa imong kaluwasan.', openGuide: 'Ablihi ang giya',
+    noSaved: 'Walay naluwas nga pasidaan', noSavedCopy: 'Hubari ang usa ka pasidaan, dayon pilia ang “Luwasa ang pasidaan” aron itago niini sa device.',
+    savedTitle: 'Naluwas nga mga pasidaan', savedCopy: 'Ang mga kaniadto gisumiter nga pasidaan gipakita isip historikal nga tala.'
+  },
+  Spanish: {
+    home: 'Inicio', guides: 'Guías', warnings: 'Alertas', saved: 'Guardadas', settings: 'Configuración',
+    notifications: 'Notificaciones', install: 'Instalar app', menu: 'Menú',
+    welcomeLabel: 'BIENVENIDO A ALERTA', welcomeTitle1: 'Comprenda las alertas.', welcomeTitle2: 'Prepárese con confianza.',
+    welcomeCopy: 'ALERTA ayuda a simplificar anuncios de desastres, revisar detalles importantes y consultar guías de preparación.',
+    welcomeUnderstand: 'Comprender alertas', welcomeUnderstandCopy: 'Revise detalles importantes con claridad',
+    welcomeTranslate: 'Traducir anuncios', welcomeTranslateCopy: 'Elija su idioma compatible',
+    welcomePrepare: 'Prepárese con seguridad', welcomePrepareCopy: 'Use guías prácticas y verificadas',
+    welcomeLimit: 'ALERTA no emite alertas en vivo ni sustituye a las autoridades. Verifique siempre el anuncio con fuentes locales y gubernamentales reconocidas.',
+    continue: 'Continuar a ALERTA',
+    interpretWarning: 'Interpretar una alerta', exploreGuides: 'Explorar guías', backHome: 'Volver al inicio',
+    submitWarning: 'Enviar una alerta oficial', submitCopy: 'Añada el anuncio que desea que ALERTA simplifique y explique.',
+    pasteText: 'Pegar texto', uploadImage: 'Subir imagen', translateTo: 'Traducir a',
+    issuingSource: 'Autoridad emisora o fuente', publicationDate: 'Fecha de publicación',
+    interpreting: 'Comprendiendo su alerta', interpretingCopy: 'ALERTA está simplificando el mensaje y organizando los detalles clave.',
+    interpreted: 'ALERTA INTERPRETADA', aiInterpretation: 'Interpretación generada por IA · verifique con la autoridad emisora',
+    hazardType: 'TIPO DE PELIGRO', affectedAreas: 'ÁREAS AFECTADAS', validUntil: 'VÁLIDA HASTA',
+    whatMeans: 'Qué significa', instructions: 'Instrucciones importantes', preparedness: 'PREPARACIÓN',
+    stayReady: 'Manténgase preparado', viewAll: 'Ver todo', importantTerms: 'Términos importantes',
+    originalAnnouncement: 'Ver el anuncio original enviado', saveWarning: 'Guardar alerta',
+    savedWarnings: 'Alertas guardadas', settingsTitle: 'Configuración', preferredLanguage: 'Idioma preferido',
+    preferredCopy: 'Se usa en futuras interpretaciones', privacy: 'Privacidad',
+    privacyCopy: 'Almacenamiento local e información enviada', about: 'Acerca de ALERTA',
+    aboutCopy: 'Propósito, limitaciones y fuentes', clearData: 'Borrar datos locales',
+    clearDataCopy: 'Eliminar alertas guardadas y preferencias', guidesTitle: 'Prepárese antes de que llegue el desastre',
+    guidesCopy: 'Acciones simples y verificadas para su seguridad.', openGuide: 'Abrir guía',
+    noSaved: 'No hay alertas guardadas', noSavedCopy: 'Interprete una alerta y seleccione “Guardar alerta” para conservarla en este dispositivo.',
+    savedTitle: 'Alertas guardadas', savedCopy: 'Las alertas enviadas anteriormente se muestran como registros históricos.'
+  }
 }
 
 function Icon({ name, className = '' }) {
@@ -44,6 +170,14 @@ function App() {
   const [formError, setFormError] = useState('')
   const [aiInterpretation, setAiInterpretation] = useState(null)
   const [interpretationError, setInterpretationError] = useState('')
+  const [retryKey, setRetryKey] = useState(0)
+
+  const t = (key) => translations[language]?.[key] || translations.English[key] || key
+
+  useEffect(() => {
+    const languageCodes = { English: 'en', Filipino: 'fil', Cebuano: 'ceb', Spanish: 'es' }
+    document.documentElement.lang = languageCodes[language] || 'en'
+  }, [language])
 
   const showToast = (message) => {
     setToast(message)
@@ -58,6 +192,7 @@ function App() {
 
     const processWarning = async () => {
       setInterpretationError('')
+      setAiInterpretation(null)
       let sourceText = text
       try {
         if (inputTab === 'image' && imageFile) {
@@ -120,7 +255,7 @@ function App() {
 
     processWarning()
     return () => { cancelled = true }
-  }, [screen, inputTab, imageFile, text, language, source, publicationDate])
+  }, [screen, inputTab, imageFile, text, language, source, publicationDate, retryKey])
 
   const analyzeWarning = (source) => {
     const lower = source.toLowerCase()
@@ -191,7 +326,6 @@ function App() {
 
   useEffect(() => {
     const handleInstall = (event) => {
-      event.preventEvent?.()
       event.preventDefault()
       setInstallPrompt(event)
     }
@@ -238,17 +372,17 @@ function App() {
         </button>
         {screen !== 'welcome' && (
           <nav className="topnav" aria-label="Main navigation">
-            <button className={screen === 'home' ? 'active' : ''} onClick={goHome}>Home</button>
-            <button onClick={() => setScreen('guides')}>Guides</button>
-            <button onClick={() => showToast('All warnings are up to date')}>Warnings</button>
-            <button onClick={() => setScreen('saved')}>Saved</button>
-            <button onClick={() => setScreen('settings')}>Settings</button>
+            <button className={screen === 'home' ? 'active' : ''} onClick={goHome}>{t('home')}</button>
+            <button onClick={() => setScreen('guides')}>{t('guides')}</button>
+            <button onClick={() => showToast('All warnings are up to date')}>{t('warnings')}</button>
+            <button onClick={() => setScreen('saved')}>{t('saved')}</button>
+            <button onClick={() => setScreen('settings')}>{t('settings')}</button>
           </nav>
         )}
         <div className="top-actions">
-          <button className="icon-btn" onClick={() => showToast('No new notifications')} aria-label="Notifications"><Icon name="bell" /></button>
+          <button className="icon-btn" onClick={() => showToast('No new notifications')} aria-label={t('notifications')}><Icon name="bell" /></button>
           <button className="profile" onClick={() => setScreen('profile')} aria-label="Open app menu">A</button>
-          <button className="install-btn" onClick={installApp}>Install app</button>
+          <button className="install-btn" onClick={installApp}>{t('install')}</button>
         </div>
       </header>
 
@@ -284,53 +418,42 @@ function App() {
           </section>
 
           <section className="quick-section">
-            <div className="section-heading"><div><span className="section-kicker">QUICK ACTIONS</span><h2>What do you need today?</h2></div></div>
+            <div className="section-heading"><div><span className="section-kicker">DISASTER GUIDANCE</span><h2>Emergency Disaster List</h2></div></div>
             <div className="action-grid">
-              <button className="action-card" onClick={() => setScreen('input')}>
-                <span className="action-icon orange"><Icon name="text" /></span>
-                <span><strong>Interpret a warning</strong><small>Paste text or upload an image</small></span>
-                <Icon name="chevron" />
-              </button>
-              <button className="action-card" onClick={() => setScreen('guides')}>
-                <span className="action-icon blue"><Icon name="kit" /></span>
-                <span><strong>Prepare for emergencies</strong><small>Checklists and safety guides</small></span>
-                <Icon name="chevron" />
-              </button>
-              <button className="action-card" onClick={() => setScreen('saved')}>
-                <span className="action-icon green"><Icon name="bookmark" /></span>
-                <span><strong>Review saved items</strong><small>{savedWarnings.length} saved warning{savedWarnings.length === 1 ? '' : 's'}</small></span>
-                <Icon name="chevron" />
-              </button>
-            </div>
-          </section>
-
-          <section className="category-section">
-            <div className="category-heading"><div><span className="section-kicker">HAZARD TYPES</span><h2>Explore preparedness</h2></div><small>Informational only — not live alerts</small></div>
-            <div className="category-grid">
               {[
-                ['≋', 'Typhoon'], ['≈', 'Flood'], ['⌁', 'Earthquake'], ['♨', 'Volcano'],
-                ['⌄', 'Landslide'], ['◒', 'Tsunami'], ['☀', 'Extreme heat']
-              ].map(([symbol, title]) => (
-                <button key={title} onClick={() => { setText(''); setInputTab('text'); setScreen('input'); showToast(`${title} selected`) }}><span>{symbol}</span><strong>{title}</strong></button>
+                ['≋', 'Typhoon', 'Storm, wind, and rain', 'blue'],
+                ['≈', 'Flood', 'Rising water and flooding', 'blue'],
+                ['⌁', 'Earthquake', 'Shaking and aftershocks', 'orange'],
+                ['♨', 'Volcano', 'Ash, lava, and eruption', 'orange'],
+                ['⌄', 'Landslide', 'Slope and ground movement', 'green'],
+                ['◒', 'Tsunami', 'Coastal waves and surge', 'purple'],
+                ['☀', 'Extreme heat', 'Heat illness and dehydration', 'orange']
+              ].map(([symbol, title, copy, color]) => (
+                <button className="action-card disaster-card" key={title} onClick={() => { setSelectedGuide(title); setScreen('guide-detail') }}>
+                  <span className={`action-icon ${color}`}>{symbol}</span>
+                  <span><strong>{title}</strong><small>{copy}</small></span>
+                  <Icon name="chevron" />
+                </button>
               ))}
             </div>
           </section>
+
         </main>
       )}
 
       {screen === 'input' && (
         <main className="page-main">
-          <button className="back-btn" onClick={goHome}>‹ <span>Back to home</span></button>
+          <button className="back-btn" onClick={goHome}>‹ <span>{t('backHome')}</span></button>
           <section className="input-layout">
             <div className="page-heading">
               <span className="step-label">STEP 1 OF 3</span>
-              <h1>Submit an official warning</h1>
-              <p>Add the announcement you want ALERTA to simplify and explain.</p>
+              <h1>{t('submitWarning')}</h1>
+              <p>{t('submitCopy')}</p>
             </div>
             <div className="input-card">
               <div className="tab-list">
-                <button className={inputTab === 'text' ? 'active' : ''} onClick={() => setInputTab('text')}><Icon name="text" /> Paste text</button>
-                <button className={inputTab === 'image' ? 'active' : ''} onClick={() => setInputTab('image')}><Icon name="upload" /> Upload image</button>
+                <button className={inputTab === 'text' ? 'active' : ''} onClick={() => setInputTab('text')}><Icon name="text" /> {t('pasteText')}</button>
+                <button className={inputTab === 'image' ? 'active' : ''} onClick={() => setInputTab('image')}><Icon name="upload" /> {t('uploadImage')}</button>
               </div>
               {inputTab === 'text' ? (
                 <textarea value={text} onChange={(e) => setText(e.target.value)} aria-label="Official warning text" />
@@ -346,15 +469,15 @@ function App() {
               )}
               {formError && <div className="form-error" role="alert">{formError}</div>}
               <div className="warning-meta-fields">
-                <label>Issuing authority or source
+                <label>{t('issuingSource')}
                   <input value={source} onChange={(e) => setSource(e.target.value)} placeholder="Example: PAGASA, NDRRMC, local authority" />
                 </label>
-                <label>Publication date
+                <label>{t('publicationDate')}
                   <input type="date" value={publicationDate} onChange={(e) => setPublicationDate(e.target.value)} />
                 </label>
               </div>
               <div className="input-footer">
-                <label>Translate to
+                <label>{t('translateTo')}
                   <select value={language} onChange={(e) => setLanguage(e.target.value)}>
                     <option>English</option><option>Filipino</option><option>Cebuano</option><option>Spanish</option>
                   </select>
@@ -370,8 +493,8 @@ function App() {
         <main className="processing-main">
           <div className="processing-card">
             <div className="processing-orbit"><Icon name="shield" /></div>
-            <h1>Understanding your warning</h1>
-            <p>ALERTA is simplifying the message and organizing the key details.</p>
+            <h1>{t('interpreting')}</h1>
+            <p>{t('interpretingCopy')}</p>
             <div className="progress-track"><span style={{ width: `${processingProgress}%` }}></span></div>
           </div>
           {interpretationError && <div className="processing-error" role="alert"><strong>Could not interpret this warning</strong><p>{interpretationError}</p><button className="secondary-btn" onClick={() => setScreen('input')}>Edit submission</button><button className="primary-btn" onClick={() => { setProcessingProgress(18); setRetryKey((value) => value + 1) }}>Retry</button></div>}
@@ -384,30 +507,30 @@ function App() {
           <button className="back-btn" onClick={goHome}>‹ <span>Back to home</span></button>
           <section className="result-heading">
             <div>
-              <span className="step-label">INTERPRETED WARNING</span>
+              <span className="step-label">{t('interpreted')}</span>
               <h1>{warning.hazard} Warning</h1>
-              <p><span className="verified"><Icon name="check" /> AI-generated interpretation · verify with the issuing authority</span></p>
+              <p><span className="verified"><Icon name="check" /> {t('aiInterpretation')}</span></p>
             </div>
-            <button className={saved ? 'save-btn saved' : 'save-btn'} onClick={saveCurrentWarning}><Icon name="bookmark" /> {saved ? 'Saved' : 'Save warning'}</button>
+            <button className={saved ? 'save-btn saved' : 'save-btn'} onClick={saveCurrentWarning}><Icon name="bookmark" /> {saved ? t('saved') : t('saveWarning')}</button>
           </section>
 
           <div className="result-grid">
             <article className="summary-card">
               <div className="summary-banner">
                 <span className="hazard-icon"><Icon name={warning.hazardIcon} /></span>
-                <div><small>HAZARD TYPE</small><strong>{warning.hazard}</strong></div>
+                <div><small>{t('hazardType')}</small><strong>{warning.hazard}</strong></div>
                 <span className="signal-tag">AI interpretation</span>
               </div>
               <div className="detail-grid">
-                <div><span className="detail-icon"><Icon name="location" /></span><div><small>AFFECTED AREAS</small><strong>{warning.areas}</strong></div></div>
-                <div><span className="detail-icon"><Icon name="clock" /></span><div><small>VALID UNTIL</small><strong>{warning.timing}</strong></div></div>
+                <div><span className="detail-icon"><Icon name="location" /></span><div><small>{t('affectedAreas')}</small><strong>{warning.areas}</strong></div></div>
+                <div><span className="detail-icon"><Icon name="clock" /></span><div><small>{t('validUntil')}</small><strong>{warning.timing}</strong></div></div>
               </div>
               <div className="simple-summary">
-                <h3>What this means</h3>
+                <h3>{t('whatMeans')}</h3>
                 <p><strong>{warning.summary}</strong></p>
               </div>
               <div className="instructions">
-                <h3>Important instructions</h3>
+                <h3>{t('instructions')}</h3>
                 <ul>
                   {warning.instructions.map(([title, detail], index) => (
                     <li key={title}><span>{index + 1}</span><p><strong>{title}</strong> {detail}</p></li>
@@ -441,14 +564,14 @@ function App() {
       {screen === 'saved' && (
         <main className="page-main saved-page">
           <button className="back-btn" onClick={goHome}>‹ <span>Back to home</span></button>
-          <div className="guides-heading"><span className="step-label">YOUR LOCAL STORAGE</span><h1>Saved warnings</h1><p>Previously submitted warnings are shown as historical records.</p></div>
+          <div className="guides-heading"><span className="step-label">YOUR LOCAL STORAGE</span><h1>{t('savedTitle')}</h1><p>{t('savedCopy')}</p></div>
           {savedWarnings.length === 0 ? (
-            <div className="empty-state"><span><Icon name="bookmark" /></span><h2>No saved warnings</h2><p>Interpret a warning, then select “Save warning” to keep it on this device.</p><button className="primary-btn" onClick={() => setScreen('input')}>Interpret a warning</button></div>
+            <div className="empty-state"><span><Icon name="bookmark" /></span><h2>{t('noSaved')}</h2><p>{t('noSavedCopy')}</p><button className="primary-btn" onClick={() => setScreen('input')}>{t('interpretWarning')}</button></div>
           ) : (
             <div className="saved-list">{savedWarnings.map((item) => (
               <article className="saved-card" key={item.id}>
                 <div><span className="step-label">HISTORICAL · {item.language}</span><h2>{item.interpreted?.hazard || 'Saved advisory'}</h2><p>{item.interpreted?.summary}</p><small>Saved {new Date(item.submittedAt).toLocaleString()} · Verify whether this warning is still current.</small></div>
-                <button className="save-btn" onClick={() => { setText(item.original); setLanguage(item.language); setSource(item.source || ''); setPublicationDate(item.publicationDate || ''); setScreen('result') }}>View</button>
+                <button className="save-btn" onClick={() => { setText(item.original); setLanguage(item.language); setSource(item.source || ''); setPublicationDate(item.publicationDate || ''); setAiInterpretation(item.interpreted || null); setScreen('result') }}>View</button>
                 <button className="delete-btn" onClick={() => { if (window.confirm('Delete this saved warning?')) { const updated = savedWarnings.filter((warning) => warning.id !== item.id); setSavedWarnings(updated); localStorage.setItem('alerta-saved-warnings', JSON.stringify(updated)) } }}>Delete</button>
               </article>
             ))}</div>
@@ -459,12 +582,12 @@ function App() {
       {screen === 'settings' && (
         <main className="page-main settings-page">
           <button className="back-btn" onClick={goHome}>‹ <span>Back to home</span></button>
-          <div className="guides-heading"><span className="step-label">APPLICATION</span><h1>Settings</h1></div>
+          <div className="guides-heading"><span className="step-label">APPLICATION</span><h1>{t('settingsTitle')}</h1></div>
           <section className="settings-card">
-            <label><span><strong>Preferred language</strong><small>Used for future interpretation selections</small></span><select value={language} onChange={(e) => { setLanguage(e.target.value); localStorage.setItem('alerta-language', e.target.value) }}><option>English</option><option>Filipino</option><option>Cebuano</option><option>Spanish</option></select></label>
-            <button onClick={() => showToast('Privacy: warning data stays locally stored on this device')}><span><strong>Privacy</strong><small>Local storage and submitted information</small></span><Icon name="chevron" /></button>
-            <button onClick={() => setScreen('about')}><span><strong>About ALERTA</strong><small>Purpose, limitations, and sources</small></span><Icon name="chevron" /></button>
-            <button className="danger-setting" onClick={() => { if (window.confirm('Clear all saved warnings and app data?')) { localStorage.removeItem('alerta-saved-warnings'); localStorage.removeItem('alerta-language'); setSavedWarnings([]); setLanguage('English'); showToast('Local app data cleared') } }}><span><strong>Clear local data</strong><small>Delete saved warnings and preferences</small></span><Icon name="chevron" /></button>
+            <label><span><strong>{t('preferredLanguage')}</strong><small>{t('preferredCopy')}</small></span><select value={language} onChange={(e) => { setLanguage(e.target.value); localStorage.setItem('alerta-language', e.target.value) }}><option value="English">English</option><option value="Filipino">Filipino</option><option value="Cebuano">Cebuano</option><option value="Spanish">Español</option></select></label>
+            <button onClick={() => showToast('Privacy: warning data stays locally stored on this device')}><span><strong>{t('privacy')}</strong><small>{t('privacyCopy')}</small></span><Icon name="chevron" /></button>
+            <button onClick={() => setScreen('about')}><span><strong>{t('about')}</strong><small>{t('aboutCopy')}</small></span><Icon name="chevron" /></button>
+            <button className="danger-setting" onClick={() => { if (window.confirm('Clear all saved warnings and app data?')) { localStorage.removeItem('alerta-saved-warnings'); localStorage.removeItem('alerta-language'); setSavedWarnings([]); setLanguage('English'); showToast('Local app data cleared') } }}><span><strong>{t('clearData')}</strong><small>{t('clearDataCopy')}</small></span><Icon name="chevron" /></button>
           </section>
         </main>
       )}
@@ -526,27 +649,27 @@ function App() {
         <main className="welcome-page">
           <section className="welcome-card">
             <span className="welcome-mark"><Icon name="shield" /></span>
-            <span className="step-label">WELCOME TO ALERTA</span>
-            <h1>Understand warnings.<br/>Prepare with confidence.</h1>
-            <p>ALERTA helps you simplify submitted disaster announcements, review important details, and access preparedness guidance.</p>
+            <span className="step-label">{t('welcomeLabel')}</span>
+            <h1>{t('welcomeTitle1')}<br/>{t('welcomeTitle2')}</h1>
+            <p>{t('welcomeCopy')}</p>
             <div className="welcome-capabilities">
-              <div><Icon name="text" /><span><strong>Understand warnings</strong><small>Review key details in clear language</small></span></div>
-              <div><Icon name="search" /><span><strong>Translate announcements</strong><small>Choose a preferred supported language</small></span></div>
-              <div><Icon name="kit" /><span><strong>Prepare safely</strong><small>Use practical, sourced preparedness guides</small></span></div>
+              <div><Icon name="text" /><span><strong>{t('welcomeUnderstand')}</strong><small>{t('welcomeUnderstandCopy')}</small></span></div>
+              <div><Icon name="search" /><span><strong>{t('welcomeTranslate')}</strong><small>{t('welcomeTranslateCopy')}</small></span></div>
+              <div><Icon name="kit" /><span><strong>{t('welcomePrepare')}</strong><small>{t('welcomePrepareCopy')}</small></span></div>
             </div>
-            <p className="welcome-limit">ALERTA does not issue live alerts or replace disaster authorities. Always verify an announcement with recognized local and government sources.</p>
-            <button className="primary-btn" onClick={() => { localStorage.setItem('alerta-onboarded', 'true'); setScreen('home') }}>Continue to ALERTA <Icon name="arrow" /></button>
+            <p className="welcome-limit">{t('welcomeLimit')}</p>
+            <button className="primary-btn" onClick={() => { localStorage.setItem('alerta-onboarded', 'true'); setScreen('home') }}>{t('continue')} <Icon name="arrow" /></button>
           </section>
         </main>
       )}
 
       {screen !== 'welcome' && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          <button className={screen === 'home' ? 'active' : ''} onClick={goHome}><Icon name="home" /><span>Home</span></button>
-          <button className={screen === 'guides' || screen === 'guide-detail' ? 'active' : ''} onClick={() => setScreen('guides')}><Icon name="kit" /><span>Guides</span></button>
+          <button className={screen === 'home' ? 'active' : ''} onClick={goHome}><Icon name="home" /><span>{t('home')}</span></button>
+          <button className={screen === 'guides' || screen === 'guide-detail' ? 'active' : ''} onClick={() => setScreen('guides')}><Icon name="kit" /><span>{t('guides')}</span></button>
           <button className="mobile-alert" onClick={() => setScreen('input')} aria-label="Interpret warning"><Icon name="warning" /></button>
-          <button className={screen === 'saved' ? 'active' : ''} onClick={() => setScreen('saved')}><Icon name="bookmark" /><span>Saved</span></button>
-          <button className={screen === 'profile' || screen === 'settings' || screen === 'about' ? 'active' : ''} onClick={() => setScreen('profile')}><Icon name="menu" /><span>Menu</span></button>
+          <button className={screen === 'saved' ? 'active' : ''} onClick={() => setScreen('saved')}><Icon name="bookmark" /><span>{t('saved')}</span></button>
+          <button className={screen === 'profile' || screen === 'settings' || screen === 'about' ? 'active' : ''} onClick={() => setScreen('profile')}><Icon name="menu" /><span>{t('menu')}</span></button>
         </nav>
       )}
 
