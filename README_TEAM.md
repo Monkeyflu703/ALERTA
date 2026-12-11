@@ -33,6 +33,10 @@ The main files are:
 - `src/index.css` — global styles
 - `src/firebase.js` — only needed if Firebase authentication is later enabled
 
+## Languages
+
+The interface uses bundled translations and does not call an AI service to translate menus or guides. Available interface languages are English, Filipino, Spanish, Simplified Chinese, French, Brazilian Portuguese, Indonesian, Japanese, and Hindi. The warning interpretation language is selected separately and may be entered as a custom language. Review AI-translated emergency guidance against its original official source.
+
 ## Android app
 
 ```bash
