@@ -1,4 +1,4 @@
-$project = 'C:\Users\ARALINKS ACE\OneDrive\Desktop SY 2024-2025\Desktop\new shot'
+$project = Split-Path -Parent $MyInvocation.MyCommand.Path
 $desktop = [Environment]::GetFolderPath('Desktop')
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut((Join-Path $desktop 'ALERTA.lnk'))

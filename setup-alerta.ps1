@@ -73,7 +73,7 @@ try {
     $Shell = New-Object -ComObject WScript.Shell
     $Shortcut = $Shell.CreateShortcut((Join-Path $Desktop 'ALERTA.lnk'))
     $Shortcut.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-    $Shortcut.Arguments = "-ExecutionPolicy Bypass -WindowStyle Hidden -File `"$Project\start-alerta.ps1`""
+    $Shortcut.Arguments = "-ExecutionPolicy Bypass -File `"$Project\start-alerta.ps1`""
     $Shortcut.WorkingDirectory = $Project
     $Shortcut.Description = 'Start Ollama, the ALERTA API, and the ALERTA app'
     $Shortcut.Save()

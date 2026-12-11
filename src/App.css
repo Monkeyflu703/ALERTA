@@ -996,11 +996,37 @@
   border-radius: 11px;
   padding: 12px;
   display: grid;
-  grid-template-columns: 38px 1fr;
+  grid-template-columns: 38px minmax(0, 1fr) 112px;
   align-items: center;
   gap: 10px;
   cursor: pointer;
   text-align: left;
+}
+.guide-step-visual {
+  width: 112px;
+  height: 80.64px;
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.guide-step-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.guide-step-visual img.phone-charge-illustration,
+.guide-step-visual img.family-plan-illustration,
+.guide-step-visual img.evacuation-route-illustration,
+.guide-step-visual img.family-contact-illustration {
+  object-fit: contain;
+  background: #fff;
+}
+.guide-step-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .guide-step input {
   display: none;
@@ -1015,7 +1041,7 @@
   place-items: center;
   font-weight: 800;
 }
-.guide-step>span:last-child {
+.guide-step-copy {
   display: flex;
   flex-direction: column;
 }

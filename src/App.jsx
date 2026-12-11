@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import './App.css'
 import Tesseract from 'tesseract.js'
 import localeTranslations, { uiLanguageOptions } from './locales/index.js'
+import GuideStepIllustration, { guideIllustrationScenes } from './GuideStepIllustration.jsx'
 
 const icons = {
   shield: '♢', search: '⌕', bell: '◷', bookmark: '♡', upload: '⇧',
@@ -753,8 +754,8 @@ function App() {
                 <strong>{t(warning.summary)}</strong>
               </div>
               <div className="preview-meta">
-                <span><Icon name="location" /> {warning.areas}</span>
-                <span><Icon name="clock" /> {warning.timing}</span>
+                <span><Icon name="location" /> {displayWarningCopy(warning.areas)}</span>
+                <span><Icon name="clock" /> {displayWarningCopy(warning.timing)}</span>
               </div>
               <button className="preview-link" onClick={() => setScreen('result')}>{t('View simplified warning')} <Icon name="chevron" /></button>
             </div>
@@ -993,7 +994,10 @@ function App() {
                   <label className={`guide-step ${guideChecks[key] ? 'done' : ''}`} key={title}>
                     <input type="checkbox" checked={!!guideChecks[key]} onChange={() => setGuideChecks((current) => ({ ...current, [key]: !current[key] }))} />
                     <span className="guide-step-number">{guideChecks[key] ? '✓' : index + 1}</span>
-                    <span><strong>{t(title)}</strong><small>{t(detail)}</small></span>
+                    <span className="guide-step-copy"><strong>{t(title)}</strong><small>{t(detail)}</small></span>
+                    <span className={`guide-step-visual ${guideDetails[selectedGuide].color}`}>
+                      <GuideStepIllustration scene={guideIllustrationScenes[selectedGuide][index]} />
+                    </span>
                   </label>
                 )
               })}
